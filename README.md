@@ -1,7 +1,34 @@
-# 💫 About Me:
-Hi, I’m Ashutosh Saxena, a 3rd year CSE undergrad at IIITDM Jabalpur 🚀<br>I love building scalable systems, not just making things work.<br><br>💻 Full-stack dev with MERN + AWS<br>⚙️ Built robust backends using Spring Boot<br>🧠 Solved 600+ DSA problems — clean, optimized, efficient<br>📚 Learning DBMS, OS & Computer Networks with a system-design mindset<br>🤖 Basic ML knowledge — models, workflows, real-world use cases<br><br>I like experimenting, breaking, fixing, and improving 🔧<br>Always curious. Always building.
+# Hi, I'm Ashutosh
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Spring](https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white) ![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+I'm a third-year computer science student at IIITDM Jabalpur, India.
+I build software, test it on real devices and real data, and fix what breaks.
 
+**Looking for an internship:** remote and part-time now, full time in summer 2027.
 
+## Projects
+
+### [Vulkan-GTA-V](https://github.com/AlgoArtist06/Vulkan-GTA-V)
+
+An unofficial native Android port of GTA V, with a Vulkan renderer written in Rust.
+When a Galaxy S26 Ultra owner [reported a crash](https://github.com/AlgoArtist06/Vulkan-GTA-V/issues/3), I tested all 17,221 shader pairs on real phones.
+The graphics driver refused 8,886 of them before [the fix](https://github.com/AlgoArtist06/Vulkan-GTA-V/pull/4) and none after.
+
+![App downloads](https://img.shields.io/github/downloads/AlgoArtist06/Vulkan-GTA-V/GTA-V.apk?label=app%20downloads&style=flat-square&color=2ea043)
+
+### [Legal Saathi](https://github.com/AlgoArtist06/Legal-Saathi)
+
+An assistant that answers questions about Indian law in English, Hindi, Tamil and Gujarati.
+It checks every citation against the text of the law, and refuses to answer when none hold up.
+
+[Try it live](https://zafd-001.vercel.app)
+
+## Open source
+
+Merged fixes in [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat/pull/41338) and the [RISC-V Unified Database](https://github.com/riscv/riscv-unified-db/pull/2019).
+
+## Tools
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,py,java,cpp,nextjs,react,spring,postgres,docker&theme=dark">
+  <img alt="TypeScript, Python, Java, C++, Next.js, React, Spring Boot, PostgreSQL and Docker" height="40" src="https://skillicons.dev/icons?i=ts,py,java,cpp,nextjs,react,spring,postgres,docker&theme=light">
+</picture>
