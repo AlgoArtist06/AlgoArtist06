@@ -13,7 +13,7 @@ An unofficial native Android port of GTA V, with a Vulkan renderer written in Ru
 When a Galaxy S26 Ultra owner [reported a crash](https://github.com/AlgoArtist06/Vulkan-GTA-V/issues/3), I tested all 17,221 shader pairs on real phones.
 The graphics driver refused 8,886 of them before [the fix](https://github.com/AlgoArtist06/Vulkan-GTA-V/pull/4) and none after.
 
-![App downloads](https://img.shields.io/github/downloads/AlgoArtist06/Vulkan-GTA-V/GTA-V.apk?label=app%20downloads&style=flat-square&color=2ea043)
+![App downloads](https://img.shields.io/github/downloads/AlgoArtist06/Vulkan-GTA-V/GTA-V.apk?displayAssetName=false&label=app%20downloads&style=flat-square&color=2ea043)
 
 ### [Legal Saathi](https://github.com/AlgoArtist06/Legal-Saathi)
 
@@ -28,7 +28,4 @@ Merged fixes in [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat/pull/413
 
 ## Tools
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,py,java,cpp,nextjs,react,spring,postgres,docker&theme=dark">
-  <img alt="TypeScript, Python, Java, C++, Next.js, React, Spring Boot, PostgreSQL and Docker" height="40" src="https://skillicons.dev/icons?i=ts,py,java,cpp,nextjs,react,spring,postgres,docker&theme=light">
-</picture>
+TypeScript, Python, Java, C++, Next.js, React, Spring Boot, PostgreSQL and Docker.
