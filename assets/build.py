@@ -67,7 +67,7 @@ def player():
             "@keyframes hit{0%{opacity:0}14%{opacity:1}}@keyframes march{from{transform:translateX(-8px)}to{transform:translateX(18px)}}"
             "@keyframes move{from{transform:translateX(-52px)}to{transform:translateX(52px)}}@keyframes fire{to{transform:translateY(-76px)}}")
     art = f'<g transform="translate(24 30)" shape-rendering="crispEdges">{arcade()}</g>'
-    svg("player", 820, 320, "An arcade machine running a bug hunting game. Player 1: Ashutosh, level 3, CS at IIITDM Jabalpur. " + " ".join(f"{k.capitalize()}: {v}" for k, v in rows), css, art + "".join(out))
+    svg("arcade", 820, 320, "An arcade machine running a bug hunting game. Player 1: Ashutosh, level 3, CS at IIITDM Jabalpur. " + " ".join(f"{k.capitalize()}: {v}" for k, v in rows), css, art + "".join(out))
 
 
 def title(name, sub):
