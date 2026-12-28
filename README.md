@@ -1,31 +1,17 @@
-# Hi, I'm Ashutosh
+<img src="assets/player.svg" width="838" alt="Player 1: Ashutosh, level 3, CS at IIITDM Jabalpur. Main quest: run things where they don't belong!">
 
-I'm a third-year computer science student at IIITDM Jabalpur, India.
-I build software, test it on real devices and real data, and fix what breaks.
+## Hey, I'm Ashutosh! 👋
 
-**Looking for an internship:** remote and part-time now, full time in summer 2027.
+I put **GTA V on my phone** and it actually runs!
+Then strangers on the internet started playing it too, and now I get crash logs from phones I've never even touched. I love it.
 
-## Projects
+If something was never meant to run somewhere, that's exactly where I want to run it.
 
-### [Vulkan-GTA-V](https://github.com/AlgoArtist06/Vulkan-GTA-V)
+<a href="https://github.com/AlgoArtist06/Vulkan-GTA-V"><img src="assets/vulkan-gta-v.svg" width="410" alt="Vulkan-GTA-V: GTA V in your pocket. Yes, really!"></a>
+<a href="https://zafd-001.vercel.app"><img src="assets/legal-saathi.svg" width="410" alt="Legal Saathi: ask Indian law anything, in English, Hindi, Tamil or Gujarati."></a>
 
-An unofficial native Android port of GTA V, with a Vulkan renderer written in Rust.
-When a Galaxy S26 Ultra owner [reported a crash](https://github.com/AlgoArtist06/Vulkan-GTA-V/issues/3), I tested all 17,221 shader pairs on real phones.
-The graphics driver refused 8,886 of them before [the fix](https://github.com/AlgoArtist06/Vulkan-GTA-V/pull/4) and none after.
+<a href="https://github.com/AlgoArtist06/Vulkan-GTA-V/releases/latest"><img src="https://img.shields.io/github/downloads/AlgoArtist06/Vulkan-GTA-V/GTA-V.apk?displayAssetName=false&label=game%20downloads&style=for-the-badge&labelColor=21262d&color=e5383b" alt="Game downloads"></a>
 
-![App downloads](https://img.shields.io/github/downloads/AlgoArtist06/Vulkan-GTA-V/GTA-V.apk?displayAssetName=false&label=app%20downloads&style=flat-square&color=2ea043)
+### Got a wild idea, a weird bug or an internship?
 
-### [Legal Saathi](https://github.com/AlgoArtist06/Legal-Saathi)
-
-An assistant that answers questions about Indian law in English, Hindi, Tamil and Gujarati.
-It checks every citation against the text of the law, and refuses to answer when none hold up.
-
-[Try it live](https://zafd-001.vercel.app)
-
-## Open source
-
-Merged fixes in [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat/pull/41338) and the [RISC-V Unified Database](https://github.com/riscv/riscv-unified-db/pull/2019).
-
-## Tools
-
-TypeScript, Python, Java, C++, Next.js, React, Spring Boot, PostgreSQL and Docker.
+Let's build it! Come say hi on [LinkedIn](https://www.linkedin.com/in/ashutosh-saxena-998a45311) or [X](https://x.com/saxena_ash1632).
