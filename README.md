@@ -1,4 +1,4 @@
-<img src="assets/player.svg" width="838" alt="Player 1: Ashutosh, level 3, CS at IIITDM Jabalpur. Main quest: run things where they don't belong!">
+<img src="assets/player.svg" width="838" alt="An arcade machine running a bug hunting game. Player 1: Ashutosh, level 3, CS at IIITDM Jabalpur. Main quest: run things where they don't belong!">
 
 ## Hey, I'm Ashutosh! 👋
 

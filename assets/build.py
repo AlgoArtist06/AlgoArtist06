@@ -1,8 +1,7 @@
-"""Draws the three SVGs on the profile page. Needs Pillow. Run: python3 assets/build.py"""
+"""Draws the three SVGs on the profile page. Run: python3 assets/build.py"""
 import random
 from html import escape
 from pathlib import Path
-from PIL import Image, ImageEnhance
 
 here = Path(__file__).parent
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
@@ -18,20 +17,36 @@ def svg(name, w, h, label, css, body):
         f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="12" fill="{BG}" stroke="{LINE}"/>{body}</svg>\n')
 
 
-def pixels(size, cell, x0, y0):
-    img = Image.open(here / "avatar.png").convert("RGB").crop((60, 40, 400, 380))
-    img = ImageEnhance.Brightness(img).enhance(1.12)
-    img = img.resize((size, size), Image.BOX).quantize(20, method=Image.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
-    out = []
-    for y in range(size):
-        x = 0
-        while x < size:
-            c, run = img.getpixel((x, y)), 1
-            while x + run < size and img.getpixel((x + run, y)) == c:
-                run += 1
-            out.append(f'<rect x="{x0+x*cell}" y="{y0+y*cell}" width="{run*cell}" height="{cell}" fill="#{c[0]:02x}{c[1]:02x}{c[2]:02x}"/>')
-            x += run
-    return "".join(out)
+BUG = ("#......#", ".#.##.#.", ".######.", "##.##.##", "########", ".######.", "#.#..#.#")
+SHIP = ("...##...", "..####..", ".######.", "########", "##.##.##")
+
+
+def sprite(rows, x0, y0, colour, cell=2):
+    return "".join(f'<rect x="{x0+x*cell}" y="{y0+y*cell}" width="{cell}" height="{cell}" fill="{colour}"/>'
+                   for y, row in enumerate(rows) for x, c in enumerate(row) if c == "#")
+
+
+def arcade():
+    """A 258x258 arcade machine running a bug-hunting game."""
+    def r(x, y, w, h, c, extra=""):
+        return f'<rect x="{x*6}" y="{y*6}" width="{w*6}" height="{h*6}" fill="{c}"{extra}/>'
+    bugs = "".join(f'<g class="b" style="animation-delay:{(i*7+row*3)%15*.55:.2f}s">{sprite(BUG, 66+i*23, 60+row*19, colour)}</g>'
+                   for row, colour in enumerate((RED, "#ffd166", GREEN)) for i in range(5))
+    stars = "".join(f'<rect x="{x}" y="{y}" width="1.5" height="1.5" fill="#6e7681"/>' for x, y in ((62, 58), (198, 70), (72, 122), (150, 116), (188, 128), (112, 54), (130, 134), (84, 100)))
+    ship = f'<g class="ship"><rect class="shot" x="127" y="126" width="3" height="8" fill="#fff"/>{sprite(SHIP, 120, 137, BLUE)}</g>'
+    return ("".join((
+        r(5, 0, 33, 7, "#7a1216"), r(6, 1, 31, 5, "#ffd166"),                      # sign
+        r(6, 7, 31, 20, "#a4161a"), r(6, 7, 1, 20, "#e5383b"), r(36, 7, 1, 20, "#660708"),  # body
+        r(8, 8, 27, 18, "#161a1d"), r(9, 9, 25, 16, "#05070a")))                   # screen
+        + f'<clipPath id="scr"><rect x="54" y="54" width="150" height="96"/></clipPath><g clip-path="url(#scr)">{stars}<g class="swarm">{bugs}</g>{ship}</g>'
+        + "".join((
+            r(4, 27, 35, 5, "#e5383b"), r(4, 31, 35, 1, "#7a1216"),                # controls
+            r(10, 27, 1, 3, "#c9d1d9"), r(9, 25.3, 3, 2.7, "#ffb3ab"),
+            r(24, 28, 2, 2, GREEN), r(28, 28, 2, 2, "#ffd166"), r(32, 28, 2, 2, BLUE),
+            r(6, 32, 31, 10, "#a4161a"), r(6, 32, 1, 10, "#e5383b"), r(36, 32, 1, 10, "#660708"),  # base
+            r(17, 34, 9, 6, "#161a1d"), r(19, 35, 1, 3, "#ffd166", ' class="c"'), r(23, 35, 1, 3, "#ffd166", ' class="c"'),
+            r(5, 42, 33, 1, "#161a1d")))
+        + '<text x="129" y="28" text-anchor="middle" class="sign">BUG HUNT</text>')
 
 
 def player():
@@ -47,8 +62,12 @@ def player():
     css = (f"text{{font:15px {MONO};fill:{TEXT}}}.n{{font-size:36px;font-weight:800;letter-spacing:3px}}.g{{fill:{GREEN};font-weight:700}}.y{{fill:#ffd166;font-weight:700}}"
            f".d{{fill:{DIM}}}.k{{fill:{RED};font-weight:700}}.v{{fill:{BLUE}}}.l{{animation:in .3s both}}.c{{animation:blink 1.2s steps(1) infinite}}"
            "@keyframes in{from{opacity:0}}@keyframes blink{60%{opacity:0}}")
-    art = f'<clipPath id="r"><rect x="24" y="30" width="258" height="258" rx="10"/></clipPath><g clip-path="url(#r)" shape-rendering="crispEdges">{pixels(43, 6, 24, 30)}</g>'
-    svg("player", 820, 320, "Player 1: Ashutosh, level 3, CS at IIITDM Jabalpur. " + " ".join(f"{k.capitalize()}: {v}" for k, v in rows), css, art + "".join(out))
+    css += (".sign{font-size:23px;font-weight:800;fill:#7a1216;letter-spacing:2px}.b{animation:hit 8.25s steps(1) infinite}.swarm{animation:march 4s steps(8) infinite alternate}"
+            ".ship{animation:move 5s ease-in-out infinite alternate}.shot{animation:fire .7s linear infinite}"
+            "@keyframes hit{0%{opacity:0}14%{opacity:1}}@keyframes march{from{transform:translateX(-8px)}to{transform:translateX(18px)}}"
+            "@keyframes move{from{transform:translateX(-52px)}to{transform:translateX(52px)}}@keyframes fire{to{transform:translateY(-76px)}}")
+    art = f'<g transform="translate(24 30)" shape-rendering="crispEdges">{arcade()}</g>'
+    svg("player", 820, 320, "An arcade machine running a bug hunting game. Player 1: Ashutosh, level 3, CS at IIITDM Jabalpur. " + " ".join(f"{k.capitalize()}: {v}" for k, v in rows), css, art + "".join(out))
 
 
 def title(name, sub):
